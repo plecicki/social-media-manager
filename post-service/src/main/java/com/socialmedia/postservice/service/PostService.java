@@ -1,8 +1,10 @@
 package com.socialmedia.postservice.service;
 
+import com.socialmedia.common.event.PostCreatedEvent;
 import com.socialmedia.postservice.dto.CreatePostRequestDTO;
 import com.socialmedia.postservice.dto.PostResponseDTO;
 import com.socialmedia.postservice.exception.PostNotFoundException;
+import com.socialmedia.postservice.kafka.PostEventPublisher;
 import com.socialmedia.postservice.mapper.PostMapper;
 import com.socialmedia.postservice.model.Post;
 import com.socialmedia.postservice.repository.PostRepository;
@@ -19,6 +21,7 @@ public class PostService {
 
     private final PostRepository postRepository;
     private final PostMapper postMapper;
+    private final PostEventPublisher postEventPublisher;
 
     @Transactional
     public PostResponseDTO createPost(CreatePostRequestDTO request) {
@@ -31,8 +34,13 @@ public class PostService {
 
         Post saved = postRepository.save(post);
 
-        // TODO (krok 3): opublikuj PostCreatedEvent do Kafki (temat "posts", klucz = authorId).
-        // Wstrzykniemy tu PostEventPublisher i wywołamy publish(...) PO zapisie do bazy.
+        PostCreatedEvent event = new PostCreatedEvent(
+                saved.getId(),
+                saved.getAuthorId(),
+                saved.getContent(),
+                saved.getCreatedAt()
+        );
+        postEventPublisher.publish(event);
 
         return postMapper.toDto(saved);
     }

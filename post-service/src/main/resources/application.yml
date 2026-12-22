@@ -1,6 +1,16 @@
 spring:
   application:
     name: post-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/socialmedia
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
 
 server:
   port: 8080

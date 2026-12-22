@@ -1,3 +1,5 @@
 /FirstPrompt.txt
 target/
 .idea/
+*.iml
+.env

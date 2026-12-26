@@ -1,3 +1,10 @@
 spring:
   application:
     name: feed-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: feed-service
+
+server:
+  port: 8082

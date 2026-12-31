@@ -1,0 +1,32 @@
+package com.socialmedia.likeservice.controller;
+
+import com.socialmedia.common.event.LikeCreatedEvent;
+import com.socialmedia.likeservice.dto.CreateLikeRequestDTO;
+import com.socialmedia.likeservice.kafka.LikeEventPublisher;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/likes")
+@RequiredArgsConstructor
+public class LikeController {
+
+    private final LikeEventPublisher likeEventPublisher;
+
+    @PostMapping
+    public void like(@RequestBody CreateLikeRequestDTO request) {
+        LikeCreatedEvent event = new LikeCreatedEvent(
+                UUID.randomUUID().toString(),
+                request.postId(),
+                request.userId(),
+                Instant.now()
+        );
+        likeEventPublisher.publish(event);
+    }
+}

@@ -16,6 +16,10 @@ public class PostCreatedEventListener {
 
     @KafkaListener(topics = Topics.POSTS)
     public void onPostCreated(PostCreatedEvent event) {
+        if ("poison".equals(event.content())) {
+            throw new RuntimeException("Poison message!");
+        }
+
         Set<String> followers = followerStore.getFollowers(event.authorId());
 
         if (followers.isEmpty()) {

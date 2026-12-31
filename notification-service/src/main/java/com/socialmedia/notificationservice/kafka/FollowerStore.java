@@ -17,6 +17,13 @@ public class FollowerStore {
                 .add(followerId);
     }
 
+    public void removeFollower(String followeeId, String followerId) {
+        Set<String> followers = followersByFollowee.get(followeeId);
+        if (followers != null) {
+            followers.remove(followerId);
+        }
+    }
+
     public Set<String> getFollowers(String followeeId) {
         return followersByFollowee.getOrDefault(followeeId, Set.of());
     }

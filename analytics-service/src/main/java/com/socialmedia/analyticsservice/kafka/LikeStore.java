@@ -14,6 +14,10 @@ public class LikeStore {
         likeCountByPost.merge(postId, 1, Integer::sum);
     }
 
+    public void decrement(String postId) {
+        likeCountByPost.computeIfPresent(postId, (k, count) -> Math.max(0, count - 1));
+    }
+
     public int getCount(String postId) {
         return likeCountByPost.getOrDefault(postId, 0);
     }

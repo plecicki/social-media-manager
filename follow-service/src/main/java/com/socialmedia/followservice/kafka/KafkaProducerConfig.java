@@ -1,6 +1,7 @@
 package com.socialmedia.followservice.kafka;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.socialmedia.common.logging.CorrelationIdProducerInterceptor;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,6 +27,7 @@ public class KafkaProducerConfig {
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         props.put(ProducerConfig.ACKS_CONFIG, "all");
         props.put(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, true);
+        props.put(ProducerConfig.INTERCEPTOR_CLASSES_CONFIG, CorrelationIdProducerInterceptor.class.getName());
 
         return new DefaultKafkaProducerFactory<>(
                 props,

@@ -1,5 +1,6 @@
 package com.socialmedia.analyticsservice.kafka;
 
+import com.socialmedia.common.logging.CorrelationIdRecordInterceptor;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -38,6 +39,7 @@ public class KafkaConsumerConfig {
         ConcurrentKafkaListenerContainerFactory<String, Object> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory);
+        factory.setRecordInterceptor(new CorrelationIdRecordInterceptor());
         return factory;
     }
 }

@@ -12,10 +12,35 @@
 
     <artifactId>common</artifactId>
     <name>common</name>
-    <description>Wspólne DTO i kontrakty eventów (jedno źródło prawdy)</description>
+    <description>Wspólne DTO, kontrakty eventów oraz infrastruktura obserwowalności (correlation ID)</description>
 
     <!--
-        Celowo brak zależności: eventy to czyste rekordy Javy.
         Biblioteka dla innych modułów, NIE aplikacja (brak main + brak spring-boot-maven-plugin).
+        Eventy to czyste rekordy Javy; infrastruktura correlation ID wymaga minimalnych zależności
+        Spring Boot / Kafka i jest rejestrowana przez auto-konfigurację.
     -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>
